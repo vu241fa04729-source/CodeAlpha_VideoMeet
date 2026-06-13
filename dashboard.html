@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - VideoMeet</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#050505,#0b1a11,#07120b);
+    color:white;
+    overflow-x:hidden;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#00ff99;
+}
+
+.logout{
+    padding:10px 20px;
+    border:none;
+    border-radius:30px;
+    background:#00ff99;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#ccc;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:40px;
+    position: relative;
+    z-index: 10;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    transition:all .4s ease;
+    position:relative;
+    overflow:hidden;
+}
+.card::before{
+    content:'';
+    position:absolute;
+    width:150px;
+    height:150px;
+    background:rgba(0,255,153,0.15);
+    border-radius:50%;
+    top:-50px;
+    right:-50px;
+    transition:.5s;
+}
+
+.card:hover::before{
+    transform:scale(1.4);
+}
+.card:hover{
+    transform:translateY(-12px) scale(1.03);
+    box-shadow:0 0 25px rgba(0,255,153,.5);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#00ff99;
+}
+
+.card button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#00ff99;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #00ff99;
+}
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(0,255,153,0.08);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    top:20%;
+    right:10%;
+}
+
+.circle3{
+    width:300px;
+    height:300px;
+    bottom:-100px;
+    left:40%;
+}
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin:30px 0;
+    position:relative;
+    z-index:10;
+}
+
+.stat-box{
+    width:220px;
+    padding:20px;
+    text-align:center;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    transition:.4s;
+}
+
+.stat-box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 20px rgba(0,255,153,.4);
+}
+
+.stat-box h2{
+    color:#00ff99;
+    font-size:35px;
+}
+#clock{
+    margin-top:15px;
+    font-size:22px;
+    color:#00ff99;
+    font-weight:bold;
+}
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-40px);
+    }
+}
+</style>
+</head>
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+<body>
+
+<div class="navbar">
+    <div class="logo">VideoMeet</div>
+    <a href="/logout/">
+    <button class="logout">Logout</button>
+</a>
+</div>
+
+<div class="hero">
+    <h1>Welcome, {{ user.name }}</h1>
+
+    <div id="clock"></div>
+
+    <p>
+        Manage meetings, collaborate with your team,
+        and stay connected from anywhere.
+    </p>
+</div>
+<div class="stats">
+
+    <div class="stat-box">
+        <h2>{{ total_meetings }}</h2>
+        <p>Total Meetings</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ joined_meetings }}</h2>
+        <p>Joined Meetings</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ created_meetings }}</h2>
+        <p>Created Meetings</p>
+    </div>
+
+</div>
+<div class="cards">
+
+    <div class="card">
+    <h2>Create Meeting</h2>
+    <p>Create a new secure meeting room.</p>
+
+    <a href="/create-meeting/">
+        <button>Create Meeting</button>
+    </a>
+</div>
+
+    <div class="card">
+    <h2>Join Meeting</h2>
+    <p>Join an existing meeting using room code.</p>
+
+    <a href="/join-meeting/">
+    <button>Join Meeting</button>
+</a>
+</div>
+
+    <div class="card">
+    <h2>Meeting History</h2>
+    <p>View all previous meetings.</p>
+
+    <a href="/meeting-history/">
+    <button>View History</button>
+</a>
+</div>
+
+    <div class="card">
+    <h2>Profile</h2>
+    <p>Manage your personal information.</p>
+
+    <a href="/profile/">
+        <button>Open Profile</button>
+    </a>
+</div>
+
+</div>
+<script>
+
+function updateClock(){
+    const now = new Date();
+
+    document.getElementById("clock").innerHTML =
+    now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+</body>
+</html>

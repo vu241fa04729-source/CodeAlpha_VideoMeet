@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Joined</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#050505,#0b1a11,#07120b);
+    overflow:hidden;
+    color:white;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(0,255,153,.08);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    top:20%;
+    right:10%;
+}
+
+.circle3{
+    width:300px;
+    height:300px;
+    bottom:-100px;
+    left:40%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-40px);
+    }
+}
+
+.card{
+    width:550px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    position:relative;
+    z-index:10;
+}
+
+.check{
+    font-size:70px;
+    color:#00ff99;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.1);
+    }
+}
+
+h1{
+    color:#00ff99;
+    margin:20px 0;
+}
+
+.room{
+    font-size:30px;
+    font-weight:bold;
+    letter-spacing:4px;
+    margin:20px 0;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    background:#00ff99;
+    color:black;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    box-shadow:0 0 20px #00ff99;
+}
+.room-container{
+    width:95%;
+    height:90vh;
+    position:relative;
+    z-index:10;
+}
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.top-bar h2{
+    color:#00ff99;
+}
+
+.room-code{
+    padding:10px 20px;
+    background:rgba(255,255,255,.05);
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+}
+
+.video-section{
+    display:flex;
+    gap:20px;
+    height:70%;
+}
+
+.video-box{
+    flex:3;
+    background:rgba(255,255,255,.05);
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    color:#00ff99;
+}
+
+.participants{
+    flex:1;
+    background:rgba(255,255,255,.05);
+    border-radius:25px;
+    backdrop-filter:blur(15px);
+    padding:20px;
+}
+
+.participants h3{
+    color:#00ff99;
+    margin-bottom:20px;
+}
+
+.participants p{
+    padding:10px;
+    margin-bottom:10px;
+    background:rgba(255,255,255,.05);
+    border-radius:10px;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.controls button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#00ff99;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.controls button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px #00ff99;
+}
+.chat-panel{
+    width:300px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:20px;
+}
+
+.chat-panel h3{
+    color:#00ff99;
+    margin-bottom:15px;
+}
+
+.chat-messages{
+    height:250px;
+    overflow-y:auto;
+    background:rgba(255,255,255,.03);
+    border-radius:15px;
+    padding:10px;
+    margin-bottom:15px;
+}
+
+.chat-messages p{
+    padding:8px;
+    margin-bottom:8px;
+    background:rgba(255,255,255,.05);
+    border-radius:10px;
+}
+
+.chat-panel input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+}
+.send-btn{
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#00ff99;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+.participant-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+
+.participant{
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:12px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="room-container">
+
+    <div class="top-bar">
+        <h2>Meeting Room</h2>
+
+        <div class="room-code">
+            Room: {{ room_code }}
+        </div>
+    </div>
+
+    <div class="video-section">
+
+        <div class="video-box">
+
+    <video
+        id="video"
+        autoplay
+        playsinline
+        muted
+        style="
+        width:100%;
+        height:100%;
+        border-radius:25px;
+        object-fit:cover;
+        display:none;
+        ">
+    </video>
+
+    <h2 id="videoText">
+        Main Video Area
+    </h2>
+
+</div>
+
+        <div class="participants">
+
+            <h3>Participants</h3>
+
+            <div class="participant-grid">
+
+    <div class="participant">{{ user.name }}</div>
+<div class="participant">Participant 2</div>
+<div class="participant">Participant 3</div>
+<div class="participant">Participant 4</div>
+
+</div>
+
+        </div>
+        <div class="chat-panel">
+            <button onclick="sendMessage()" class="send-btn">
+    Send
+</button>
+
+    <h3>Chat</h3>
+
+    <div class="chat-messages">
+
+        <p>Welcome to the meeting!</p>
+
+    </div>
+
+    <input
+        type="text"
+        placeholder="Type message..."
+    >
+
+</div>
+
+    </div>
+
+    <div class="controls">
+
+        <button id="micBtn" onclick="toggleMic()">
+    Mic 🎤
+</button>
+
+        <button id="cameraBtn" onclick="toggleCamera()">
+    Camera 📷
+</button>
+
+        <button id="shareBtn" onclick="toggleShare()">
+    Screen Share 🖥️
+</button>
+
+        <a href="/whiteboard/">
+    <button>Whiteboard</button>
+</a>
+
+        <button onclick="toggleChat()">
+    Chat 💬
+</button>
+
+        <a href="/dashboard/">
+    <button>Leave 🚪</button>
+</a>
+
+    </div>
+
+</div>
+<script>
+
+function sendMessage(){
+
+    let input =
+    document.querySelector(".chat-panel input");
+
+    let message =
+    input.value;
+
+    if(message.trim() == "")
+        return;
+
+    let chatBox =
+    document.querySelector(".chat-messages");
+
+    chatBox.innerHTML +=
+    `<p>${message}</p>`;
+
+    input.value = "";
+}
+document.querySelector(".chat-panel input")
+.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+        sendMessage();
+    }
+
+});
+function toggleMic(){
+
+    let btn =
+    document.getElementById("micBtn");
+
+    if(btn.innerHTML == "Mic 🎤"){
+
+        btn.innerHTML = "Mic Off 🔇";
+
+    }
+    else{
+
+        btn.innerHTML = "Mic 🎤";
+
+    }
+
+}
+function toggleShare(){
+
+    let btn =
+    document.getElementById("shareBtn");
+
+    let text =
+    document.getElementById("videoText");
+
+    if(btn.innerHTML == "Screen Share 🖥️"){
+
+        btn.innerHTML = "Stop Share ❌";
+
+        text.innerHTML =
+        "🖥️ Screen Sharing Active";
+
+    }
+    else{
+
+        btn.innerHTML = "Screen Share 🖥️";
+
+        text.innerHTML =
+        "Main Video Area";
+
+    }
+
+}
+function toggleShare(){
+    alert("Camera button clicked");
+
+    let btn =
+    document.getElementById("shareBtn");
+
+    let videoArea =
+    document.querySelector(".video-box");
+
+    if(btn.innerHTML == "Screen Share 🖥️"){
+
+        btn.innerHTML = "Stop Share ❌";
+
+        videoArea.innerHTML =
+        "🖥️ Screen Sharing Active";
+
+    }
+    else{
+
+        btn.innerHTML = "Screen Share 🖥️";
+
+        videoArea.innerHTML =
+        "Main Video Area";
+
+    }
+
+}
+function toggleChat(){
+
+    let chat =
+    document.querySelector(".chat-panel");
+
+    if(chat.style.display == "none"){
+
+        chat.style.display = "block";
+
+    }
+    else{
+
+        chat.style.display = "none";
+
+    }
+
+}
+async function toggleCamera(){
+
+    alert("Camera button clicked");
+
+    let btn =
+    document.getElementById("cameraBtn");
+
+    let video =
+    document.getElementById("video");
+
+    let text =
+    document.getElementById("videoText");
+
+    if(btn.innerHTML == "Camera 📷"){
+
+        let stream =
+        await navigator.mediaDevices.getUserMedia({
+            video:true
+        });
+
+        video.srcObject = stream;
+
+        video.style.display = "block";
+        video.muted = true;
+video.play();
+
+        text.style.display = "none";
+
+        btn.innerHTML =
+        "Camera Off 🚫";
+
+    }
+    else{
+
+    let stream = video.srcObject;
+
+    if(stream){
+
+        stream.getTracks().forEach(track =>
+            track.stop()
+        );
+
+    }
+
+    video.srcObject = null;
+
+    video.style.display = "none";
+
+    text.style.display = "block";
+
+    text.innerHTML = "Main Video Area";
+
+    btn.innerHTML = "Camera 📷";
+}
+
+}
+</script>
+</body>
+</html>

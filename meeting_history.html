@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting History</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#050505,#0b1a11,#07120b);
+    color:white;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(0,255,153,.08);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    top:20%;
+    right:10%;
+}
+
+.circle3{
+    width:300px;
+    height:300px;
+    bottom:-100px;
+    left:40%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-40px);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:10;
+    width:90%;
+    margin:auto;
+    padding-top:50px;
+}
+
+h1{
+    text-align:center;
+    color:#00ff99;
+    margin-bottom:30px;
+}
+
+.history-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:15px;
+    transition:.3s;
+}
+
+.history-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(0,255,153,.3);
+}
+
+.room{
+    color:#00ff99;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.empty{
+    text-align:center;
+    margin-top:50px;
+    color:#bbb;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    background:#00ff99;
+    color:black;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+.center{
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="container">
+
+<h1>Meeting History</h1>
+
+{% for meeting in meetings %}
+
+<div class="history-card">
+
+    <div style="display:flex;
+justify-content:space-between;
+align-items:center;">
+
+    <div class="room">
+        Room Code: {{ meeting.room_code }}
+    </div>
+
+    
+       <a href="{% url 'delete_meeting' meeting.id %}"
+onclick="return confirm('Are you sure you want to delete this meeting?')">
+❌
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="empty">
+    No Meetings Found
+</div>
+
+{% endfor %}
+
+<div class="center">
+    <a href="/dashboard/" class="btn">
+        Back To Dashboard
+    </a>
+</div>
+
+</div>
+
+</body>
+</html>

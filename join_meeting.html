@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Meeting</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#050505,#0b1a11,#07120b);
+    overflow:hidden;
+    color:white;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(0,255,153,.08);
+    animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    top:10%;
+    left:5%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    top:20%;
+    right:10%;
+}
+
+.circle3{
+    width:300px;
+    height:300px;
+    bottom:-100px;
+    left:40%;
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-40px);
+    }
+}
+
+.card{
+    width:550px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    position:relative;
+    z-index:10;
+}
+
+h1{
+    color:#00ff99;
+    margin-bottom:15px;
+    animation:glow 2s infinite;
+}
+
+@keyframes glow{
+
+    0%,100%{
+        text-shadow:0 0 10px #00ff99;
+    }
+
+    50%{
+        text-shadow:0 0 30px #00ff99;
+    }
+}
+
+.subtitle{
+    color:#bbb;
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    margin-bottom:20px;
+    font-size:18px;
+    text-align:center;
+    letter-spacing:3px;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background:#00ff99;
+    color:black;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #00ff99;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    color:#00ff99;
+    text-decoration:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="card">
+
+    <h1>Join Meeting</h1>
+
+    <p class="subtitle">
+        Enter the room code shared with you
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="room_code"
+            placeholder="ENTER ROOM CODE"
+            required
+        >
+
+        <button class="btn" type="submit">
+            Join Meeting
+        </button>
+
+    </form>
+
+    <a href="/dashboard/" class="back-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

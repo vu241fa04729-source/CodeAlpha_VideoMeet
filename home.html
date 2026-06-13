@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoMeet</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#050505,#0b1a11,#07120b);
+    overflow:hidden;
+    color:white;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(0,255,150,0.08);
+    animation:float 10s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+    width:250px;
+    height:250px;
+    top:10%;
+    left:10%;
+}
+
+.circle:nth-child(2){
+    width:180px;
+    height:180px;
+    top:15%;
+    right:15%;
+}
+
+.circle:nth-child(3){
+    width:300px;
+    height:300px;
+    bottom:-80px;
+    left:40%;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-40px);
+    }
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:50px;
+    font-weight:bold;
+    color:#00ff99;
+    margin-bottom:40px;
+}
+
+.hero h1{
+    font-size:75px;
+    max-width:1200px;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:800px;
+    color:#d7d7d7;
+    line-height:1.8;
+    font-size:20px;
+}
+.buttons{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+.btn{
+    text-decoration:none;
+    padding:15px 45px;
+    border-radius:50px;
+    background:#00ff99;
+    color:black;
+    font-size:18px;
+    font-weight:bold;
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px #00ff99;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px #00ff99;
+}
+
+.or-text{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff99;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<section class="hero">
+
+    <div class="logo">VideoMeet</div>
+
+    <h1>Connect. Collaborate. Communicate.</h1>
+
+    <p>
+        A powerful real-time communication platform with
+        video calling, screen sharing, secure messaging,
+        and team collaboration features.
+    </p>
+    <div class="buttons">
+
+    <a href="/login/" class="btn">
+        Login
+    </a>
+
+    <span class="or-text">OR</span>
+
+    <a href="/signup/" class="btn">
+        Sign Up
+    </a>
+
+</div>
+
+</section>
+
+</body>
+</html>
